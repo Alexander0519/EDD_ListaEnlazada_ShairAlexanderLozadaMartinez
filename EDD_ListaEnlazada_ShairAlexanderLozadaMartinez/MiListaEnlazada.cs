@@ -244,3 +244,95 @@ namespace EDD_ListaEnlazada_ShairAlexanderLozadaMartinez
             MostrarTiempo(sw.Elapsed);
             return listaPrimos;
         }
+        public void BusquedaSecuencial(int valor)
+        {
+            Stopwatch sw = Stopwatch.StartNew();
+            Nodo actual = _inicio;
+            int posicion = 0;
+            bool encontrado = false;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    encontrado = true;
+                    break;
+                }
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            sw.Stop();
+
+            if (encontrado)
+                Console.WriteLine($"\n[Búsqueda Secuencial] Valor {valor} encontrado en la posición: {posicion}");
+            else
+                Console.WriteLine($"\n[Búsqueda Secuencial] El valor {valor} no fue encontrado en la lista.");
+
+            MostrarTiempo(sw.Elapsed);
+        }
+
+        public void BusquedaSecuencialMejorada(int valor)
+        {
+            Stopwatch sw = Stopwatch.StartNew();
+            Nodo actual = _inicio;
+            int posicion = 0;
+            int comparaciones = 0;
+            bool encontrado = false;
+
+            while (actual != null)
+            {
+                comparaciones++;
+                if (actual.Dato == valor)
+                {
+                    encontrado = true;
+                    break;
+                }
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            sw.Stop();
+
+            if (encontrado)
+                Console.WriteLine($"\n[Búsqueda Mejorada] Valor {valor} encontrado en posición: {posicion}");
+            else
+                Console.WriteLine($"\n[Búsqueda Mejorada] Valor {valor} no encontrado.");
+
+            Console.WriteLine($"Comparaciones realizadas: {comparaciones:N0}");
+            MostrarTiempo(sw.Elapsed);
+        }
+
+        public void BuscarTodos(int valor)
+        {
+            Stopwatch sw = Stopwatch.StartNew();
+            MiListaEnlazada posiciones = new MiListaEnlazada();
+            Nodo actual = _inicio;
+            int index = 0;
+
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    posiciones.Agregar(index);
+                }
+                actual = actual.Siguiente;
+                index++;
+            }
+            sw.Stop();
+
+            if (posiciones.EstaVacia)
+            {
+                Console.WriteLine($"\nNo se encontraron apariciones del valor {valor}.");
+            }
+            else
+            {
+                Console.Write("\nPosiciones encontradas: ");
+                Nodo posActual = posiciones._inicio;
+                while (posActual != null)
+                {
+                    Console.Write(posActual.Dato + (posActual.Siguiente != null ? ", " : ""));
+                    posActual = posActual.Siguiente;
+                }
+                Console.WriteLine($"\nTotal de apariciones: {posiciones.Cantidad:N0}");
+            }
+            MostrarTiempo(sw.Elapsed);
+        }
