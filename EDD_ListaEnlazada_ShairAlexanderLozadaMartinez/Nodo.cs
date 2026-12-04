@@ -1,8 +1,16 @@
 ﻿using System;
 
-public class Class1
+namespace EDD_ListaEnlazada_ShairAlexanderLozadaMartinez
 {
-	public Class1()
-	{
-	}
+    public class Nodo
+    {
+        public int Dato { get; set; }
+        public Nodo Siguiente { get; set; }
+
+        public Nodo(int dato)
+        {
+            Dato = dato;
+            Siguiente = null;
+        }
+    }
 }
