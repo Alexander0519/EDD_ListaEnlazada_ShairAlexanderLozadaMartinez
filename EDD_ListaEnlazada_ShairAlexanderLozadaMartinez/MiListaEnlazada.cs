@@ -20,7 +20,7 @@ namespace EDD_ListaEnlazada_ShairAlexanderLozadaMartinez
             _cantidad = 0;
         }
 
-  
+     
         public void Agregar(int dato)
         {
             Nodo nuevo = new Nodo(dato);
@@ -69,7 +69,7 @@ namespace EDD_ListaEnlazada_ShairAlexanderLozadaMartinez
             return true;
         }
 
-        
+      
         public bool EliminarPorPosicion(int posicion)
         {
             if (EstaVacia || posicion < 0 || posicion >= _cantidad)
@@ -94,7 +94,7 @@ namespace EDD_ListaEnlazada_ShairAlexanderLozadaMartinez
             return true;
         }
 
-        
+       
         public bool EliminarPorValor(int valor)
         {
             if (EstaVacia) return false;
@@ -124,7 +124,7 @@ namespace EDD_ListaEnlazada_ShairAlexanderLozadaMartinez
             return false;
         }
 
-       
+   
         public bool Cambiar(int posicion, int nuevoValor)
         {
             if (posicion < 0 || posicion >= _cantidad)
@@ -139,7 +139,7 @@ namespace EDD_ListaEnlazada_ShairAlexanderLozadaMartinez
             return true;
         }
 
-       
+
         public void Llenar(int cantidadElementos, int min = 1, int max = 100000)
         {
             Stopwatch sw = Stopwatch.StartNew();
@@ -158,6 +158,7 @@ namespace EDD_ListaEnlazada_ShairAlexanderLozadaMartinez
             MostrarTiempo(sw.Elapsed);
         }
 
+    
         public override string ToString()
         {
             if (EstaVacia) return "La lista está vacía.";
@@ -184,10 +185,62 @@ namespace EDD_ListaEnlazada_ShairAlexanderLozadaMartinez
             return sb.ToString();
         }
 
-        private void MostrarTiempo(TimeSpan ts)
+        
+        public bool EsPar(int numero) => numero % 2 == 0;
+
+      
+        public bool EsPrimo(int numero)
         {
-            long nanosegundosTotales = ts.Ticks * 100;
-            Console.WriteLine($"Tiempo -> Minutos: {ts.Minutes} | Segundos: {ts.Seconds} | Milisegundos: {ts.Milliseconds} | Nanosegundos: {nanosegundosTotales:N0} ns");
+            if (numero <= 1) return false;
+            if (numero == 2) return true;
+            if (numero % 2 == 0) return false;
+
+            int limite = (int)Math.Sqrt(numero);
+            for (int i = 3; i <= limite; i += 2)
+            {
+                if (numero % i == 0) return false;
+            }
+            return true;
         }
-    }
-}
+
+        
+        public MiListaEnlazada ObtenerPares()
+        {
+            Stopwatch sw = Stopwatch.StartNew();
+            MiListaEnlazada listaPares = new MiListaEnlazada();
+            Nodo actual = _inicio;
+
+            while (actual != null)
+            {
+                if (EsPar(actual.Dato))
+                {
+                    listaPares.Agregar(actual.Dato);
+                }
+                actual = actual.Siguiente;
+            }
+            sw.Stop();
+            Console.WriteLine($"\nPares encontrados: {listaPares.Cantidad:N0}");
+            MostrarTiempo(sw.Elapsed);
+            return listaPares;
+        }
+
+        
+        public MiListaEnlazada ObtenerPrimos()
+        {
+            Stopwatch sw = Stopwatch.StartNew();
+            MiListaEnlazada listaPrimos = new MiListaEnlazada();
+            Nodo actual = _inicio;
+
+            while (actual != null)
+            {
+                if (EsPrimo(actual.Dato))
+                {
+                    listaPrimos.Agregar(actual.Dato);
+                }
+                actual = actual.Siguiente;
+            }
+            sw.Stop();
+            Console.WriteLine($"\nPrimos encontrados: {listaPrimos.Cantidad:N0}");
+            MostrarTiempo(sw.Elapsed);
+            return listaPrimos;
+        }
